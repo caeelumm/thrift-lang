@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue-Checkered Long Sleeve - THRIFT LANG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>THRIFT LANG</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact Us!</a>
+            <a href="faq.html">FAQ</a>
+            <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+        </nav>
+    </header>
+
+    <main class="section">
+        <div class="product-detail">
+            <img src="jacket-3.png" alt="green cardigan">
+            <div>
+                <h2>(in)FORMAL</h2>
+                <p>Formal looking ba ang peg na hanap mo? Eto ang bagay sayo! This Brown jacket is giving softboy with a little bit of mafia gengeng vibes pero may bitaw.</p>
+                <p class="price">₱550.00</p>
+                <button type="button" class="button" id="orderNow">Order Now</button>
+                <button type="button" class="button" id="addToCart">Add to Cart</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    const cartKey = "thriftCart";
+
+    function addShirtToCart() {
+        const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+        const existingItem = cart.find(item => item.id === "jacket-3");
+
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({
+                id: "jacket-3",
+                name: "(in)FORMAL",
+                price: 550,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem(cartKey, JSON.stringify(cart));
+    }
+
+    document.getElementById("addToCart").addEventListener("click", function () {
+        addShirtToCart();
+        alert("(in)FORMAL added to your cart!");
+    });
+
+    document.getElementById("orderNow").addEventListener("click", function () {
+        addShirtToCart();
+        window.location.href = "checkout.html";
+    });
+</script>
+
+</body>
+</html>

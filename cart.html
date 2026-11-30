@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - THRIFT LANG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>THRIFT LANG</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact Us!</a>
+            <a href="faq.html">FAQ</a>
+            <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+        </nav>
+    </header>
+
+    <main class="section cart-page">
+        <h2 class="section-titlecart">Your Cart</h2>
+        <div id="cartItems"></div>
+        <h3 id="cartTotal"></h3>
+
+        <a id="checkoutButton" href="checkout.html" class="button" style="display: none;">
+        Proceed to Checkout
+        </a>
+    </main>
+
+    <script>
+        const cartKey = "thriftCart";
+        const cartItems = document.getElementById("cartItems");
+        const cartTotal = document.getElementById("cartTotal");
+
+        function getCart() {
+            return JSON.parse(localStorage.getItem(cartKey)) || [];
+        }
+
+        function showCart() {
+            const cart = getCart();
+            document.getElementById("checkoutButton").style.display =
+            cart.length > 0 ? "inline-block" : "none";
+            let total = 0;
+
+            cartItems.innerHTML = "";
+
+            document.querySelectorAll("[data-cart-count]").forEach(function (element) {
+                element.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            });
+
+            if (cart.length === 0) {
+                cartItems.textContent = "Your cart is empty.";
+                cartTotal.textContent = "";
+                return;
+            }
+
+            cart.forEach(function (item, index) {
+                total += item.price * item.quantity;
+
+                const row = document.createElement("div");
+                row.className = "cart-item";
+                row.textContent =
+                    item.name + " — ₱" + item.price.toFixed(2) +
+                    " × " + item.quantity + " ";
+
+                const removeButton = document.createElement("button");
+                removeButton.textContent = "Remove";
+                removeButton.addEventListener("click", function () {
+                    const updatedCart = getCart();
+                    updatedCart.splice(index, 1);
+                    localStorage.setItem(cartKey, JSON.stringify(updatedCart));
+                    showCart();
+                });
+
+                row.appendChild(removeButton);
+                cartItems.appendChild(row);
+            });
+
+            cartTotal.textContent = "Total: ₱" + total.toFixed(2);
+        }
+
+        showCart();
+    </script>
+</body>
+</html>

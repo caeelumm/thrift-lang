@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - THRIFT LANG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>THRIFT LANG</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact Us!</a>
+            <a href="faq.html">FAQ</a>
+        </nav>
+    </header>
+
+    <main class="contact-page">
+    <h2 class="section-title">Contact Us!</h2>
+    <p class="message">Have a question? Send us a message.</p>
+
+    <form id="contactForm" class="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your name">
+        <p class="error" id="nameError"></p>
+
+        <label for="email">Email</label>
+        <input type="text" id="email" placeholder="you@example.com">
+        <p class="error" id="emailError"></p>
+
+        <label for="phone">Phone number</label>
+        <input type="text" id="phone" inputmode="numeric" placeholder="09171234567">
+        <p class="error" id="phoneError"></p>
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Type your message"></textarea>
+        <p class="error" id="messageError"></p>
+
+        <button type="submit" class="button">Send Message</button>
+        <p id="successMessage"></p>
+    </form>
+</main>
+
+<script>
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        document.querySelectorAll(".error").forEach(function (error) {
+            error.textContent = "";
+        });
+        document.getElementById("successMessage").textContent = "";
+
+        let hasError = false;
+        let nameHasNumber = false;
+        let phoneHasNonDigit = false;
+
+        for (let character of name) {
+            if (character >= "0" && character <= "9") {
+                nameHasNumber = true;
+            }
+        }
+
+        if (name === "" || nameHasNumber) {
+            document.getElementById("nameError").textContent =
+                "Enter your name without numbers.";
+            hasError = true;
+        }
+
+        const atPosition = email.indexOf("@");
+        const dotPosition = email.lastIndexOf(".");
+
+        if (
+            atPosition <= 0 ||
+            dotPosition <= atPosition + 1 ||
+            dotPosition === email.length - 1 ||
+            email.includes(" ")
+        ) {
+            document.getElementById("emailError").textContent =
+                "Enter a valid email address.";
+            hasError = true;
+        }
+
+        for (let character of phone) {
+            if (character < "0" || character > "9") {
+                phoneHasNonDigit = true;
+            }
+        }
+
+        if (
+            phone.length !== 11 ||
+            !phone.startsWith("09") ||
+            phoneHasNonDigit
+        ) {
+            document.getElementById("phoneError").textContent =
+                "Enter 11 digits starting with 09.";
+            hasError = true;
+        }
+
+        if (message.length < 5) {
+            document.getElementById("messageError").textContent =
+                "Please enter a message with at least 5 characters.";
+            hasError = true;
+        }
+
+        if (hasError === false) {
+            document.getElementById("successMessage").textContent =
+                "Thanks! Your message is ready.";
+            this.reset();
+        }
+    });
+</script>
+</script>
+</body>
+</html>

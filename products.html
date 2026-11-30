@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - THRIFT LANG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>THRIFT LANG</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact Us!</a>
+            <a href="faq.html">FAQ</a>
+            <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+        </nav>
+    </header>
+
+    <main>
+
+    <div class="product-search">
+    <label for="categoryFilter" class="search">Choose a category:</label>
+    <select id="categoryFilter">
+        <option value="all">All Products</option>
+        <option value="shirts">Shirts</option>
+        <option value="pants">Pants</option>
+        <option value="jackets">Jackets</option>
+    </select>
+    </div>
+
+    <!-- SHIRTS -->
+    <section class="section product-section" id="shirts">
+        <h2 class="section-title">Shirts</h2>
+        <div class="product-grid">
+                
+            <article class="product-card">
+            <img src="shirt-1.png" alt="Blue-checkered long sleeve shirt">
+            <h3>Blue-Checkered Long Sleeve</h3>
+            <p>A comfortable, stylish long sleeve thats easy to pair with everyday outfits.</p>
+            <p class="price">₱499.00</p>
+
+             <div class="product-actions">
+            <button type="button" class="button add-to-cart">MINE!</button>
+            <a href="shirt-1.html" class="button">Details</a>
+            </div>
+            </article>
+
+
+            <article class="product-card">
+                <img src="shirt-2.png" alt="white zip up">
+                <h3>DQ employee</h3>
+                <p> Interview palang HIRED kana</p>
+                <p class="price">₱399.00</p>
+
+                <div class="product-actions">
+            <button type="button" class="button add-to-cart">MINE!</button>
+            <a href="shirt-2.html" class="button">Details</a>
+            </div>
+            </article>
+            
+
+            <article class="product-card">
+                <img src="shirt-3.png" alt="white graphic tee">
+                <h3>I'm working late, 'cause I'm a singer</h3>
+                <p>Now he's thinkin' 'bout me every night, oh Is it that sweet? I guess so Say you can't sleep, baby, I know That's that me espresso</p>
+                <p class="price">₱399.00</p>
+
+                <div class="product-actions">
+            <button type="button" class="button add-to-cart">MINE!</button>
+            <a href="shirt-3.html" class="button">Details</a>
+            </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- PANTS -->
+    <section class="section product-section" id="pants">
+        <h2 class="section-title">Pants</h2>
+        <div class="product-grid">
+
+            <article class="product-card">
+            <img src="pants-1.png" alt="PANTS 1">
+            <h3> 6Pockets</h3>
+            <p>Ayaw mo mag bag eto ang para sayo</p>
+            <p class="price">₱399.00</p>
+
+             <div class="product-actions">
+            <button type="button" class="button add-to-cart">MINE!</button>
+            <a href="pants-1.html" class="button">Details</a>
+            </div>
+            </article>
+
+            <article class="product-card">
+            <img src="pants-2.png" alt="PANTS 2">
+            <h3>BADDIE PANTS</h3>
+            <p>para sa mga geng2 na baddie and may bitaw</p>
+            <p class="price">₱299.00</p>
+
+             <div class="product-actions">
+            <button type="button" class="button add-to-cart">MINE!</button>
+            <a href="pants-2.html" class="button">Details</a>
+            </div>
+            </article>
+
+            <article class="product-card">
+            <img src="pants-3.png" alt="PANTS 3">
+            <h3>LUMOT</h3>
+            <p>Lumot fantasy may pa strings pa</p>
+            <p class="price">₱499.00</p>
+
+             <div class="product-actions">
+            <button type="button" class="button add-to-cart">MINE!</button>
+            <a href="pants-3.html" class="button">Details</a>
+            </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- JACKET -->
+    <section class="section product-section" id="jackets">
+        <h2 class="section-title">Jackets</h2>
+        <div class="product-grid">
+
+            <article class="product-card">
+            <img src="jacket-3.png" alt="brown jacket">
+            <h3>Category is AMAG</h3>
+            <p>soft, sugar, spice and everything nice and CHEMICAL X</p>
+            <p class="price">₱450.00</p>
+
+             <div class="product-actions">
+            <button type="button" class="button add-to-cart">MINE!</button>
+            <a href="jacket-1.html" class="button">Details</a>
+            </div>
+            </article>
+
+            <article class="product-card">
+                <img src="jacket-2.png" alt="blac denim jacket">
+                <h3>DENIM laurel</h3>
+                <p>sinuot bato ni Denise Laurel kaya ganyan name? well NO</p>
+                <p class="price">₱600.00</p>
+
+                <button type="button" class="button add-to-cart">MINE!</button>
+                <a href="jacket-2.html" class="button">Details</a>
+            </article>
+
+            <article class="product-card">
+                <img src="jacket-1.png" alt="green cardigan">
+                <h3>(in)FORMAL</h3>
+                <p>Sophisticated pero may bitaw</p>
+                <p class="price">₱550.00</p>
+                
+                <button type="button" class="button add-to-cart">MINE!</button>
+                <a href="jacket-3.html" class="button">Details</a>
+            </article>
+        </div>
+    </section>
+</main>
+
+    <script>
+    const categoryFilter = document.getElementById("categoryFilter");
+    const productSections = document.querySelectorAll(".product-section");
+
+    categoryFilter.addEventListener("change", function () {
+        const selectedCategory = categoryFilter.value;
+
+        productSections.forEach(function (section) {
+            if (selectedCategory === "all" || section.id === selectedCategory) {
+                section.hidden = false;
+            } else {
+                section.hidden = true;
+            }
+        });
+    });
+    </script>
+
+    <script>
+    const cartKey = "thriftCart";
+
+    function getCart() {
+        return JSON.parse(localStorage.getItem(cartKey)) || [];
+    }
+
+    function updateCartCount() {
+        const cart = getCart();
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+
+        document.querySelectorAll("[data-cart-count]").forEach(function (element) {
+            element.textContent = count;
+        });
+    }
+
+    document.querySelectorAll(".add-to-cart").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const card = button.closest(".product-card");
+            const name = card.querySelector("h3").textContent.trim();
+            const priceText = card.querySelector(".price").textContent;
+            const price = parseFloat(priceText.replace(/[^\d.]/g, ""));
+            const category = card.closest(".product-section").id;
+            const id = category + "-" + name;
+
+            if (isNaN(price)) {
+                alert("Please add a valid price for this product first.");
+                return;
+            }
+
+            const cart = getCart();
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem(cartKey, JSON.stringify(cart));
+            updateCartCount();
+            alert(name + " added to cart!");
+        });
+    });
+
+    updateCartCount();
+    </script>
+</body>
+</html>
+
+</body>

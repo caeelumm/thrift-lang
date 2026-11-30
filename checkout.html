@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - THRIFT LANG</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+   
+    </style>
+</head>
+<body>
+    <header>
+        <h1>THRIFT LANG</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact Us!</a>
+            <a href="faq.html">FAQ</a>
+            <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+        </nav>
+    </header>
+
+    <main class="section checkout-page">
+        <h2 class="section-titlec">Checkout</h2>
+
+        <h3 class="section-titlec">Your Order</h3>
+        <div id="orderSummary"></div>
+
+        <form class="checkout-form" id="checkoutForm" novalidate>
+            <label for="customerName">Full name</label>
+            <input type="text" id="customerName" placeholder="Your full name">
+            <p class="error" id="nameError"></p>
+
+            <label for="phone">Phone number</label>
+            <input type="text" id="phone" inputmode="numeric" placeholder="Example: 09171234567">
+            <p class="error" id="phoneError"></p>
+
+            <label for="address">Delivery address</label>
+            <textarea id="address" placeholder="Your delivery address"></textarea>
+            <p class="error" id="addressError"></p>
+
+            <button type="submit" class="button">Place Order</button>
+            <p id="successMessage"></p>
+        <fieldset class="payment-methods">
+        <legend>Choose a payment method</legend>
+
+        <label>
+        <input type="radio" name="paymentMethod" value="Cash on Delivery">
+        Cash on Delivery
+        </label>
+
+         <label>
+        <input type="radio" name="paymentMethod" value="GCash">
+        GCash
+        </label>
+
+        <label>
+        <input type="radio" name="paymentMethod" value="Maya">
+        Maya
+        </label>
+
+        <label>
+        <input type="radio" name="paymentMethod" value="Visa">
+        VISA
+        </label>
+
+        </fieldset>
+        <p class="error" id="paymentError"></p>
+
+        </form>
+    </main>
+
+<script>
+    const cartKey = "thriftCart";
+    const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+    const orderSummary = document.getElementById("orderSummary");
+    let total = 0;
+
+    function updateCartCount(count) {
+        document.querySelectorAll("[data-cart-count]").forEach(function (element) {
+            element.textContent = count;
+        });
+    }
+
+    if (cart.length === 0) {
+        orderSummary.textContent = "Your cart is empty.";
+    } else {
+        cart.forEach(function (item) {
+            const quantity = Number(item.quantity) || 1;
+            const price = Number(item.price) || 0;
+            total = total + price * quantity;
+
+            const row = document.createElement("div");
+            row.className = "checkout-item";
+
+            if (item.image) {
+                const image = document.createElement("img");
+                image.src = item.image;
+                image.alt = item.name;
+                row.appendChild(image);
+            }
+
+            const details = document.createElement("p");
+            details.textContent =
+                item.name + " × " + quantity +
+                " — ₱" + (price * quantity).toFixed(2);
+
+            row.appendChild(details);
+            orderSummary.appendChild(row);
+        });
+
+        const totalLine = document.createElement("p");
+        totalLine.textContent = "Total: ₱" + total.toFixed(2);
+        orderSummary.appendChild(totalLine);
+    }
+
+    const cartCount = cart.reduce(function (sum, item) {
+        return sum + (Number(item.quantity) || 1);
+    }, 0);
+
+    updateCartCount(cartCount);
+
+    document.getElementById("checkoutForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("customerName").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const address = document.getElementById("address").value.trim();
+        const paymentMethod = document.querySelector(
+            'input[name="paymentMethod"]:checked'
+        );
+
+        document.getElementById("nameError").textContent = "";
+        document.getElementById("phoneError").textContent = "";
+        document.getElementById("addressError").textContent = "";
+        document.getElementById("paymentError").textContent = "";
+        document.getElementById("successMessage").textContent = "";
+
+        if (cart.length === 0) {
+            document.getElementById("successMessage").textContent =
+                "Your cart is empty. Add an item before placing an order.";
+            return;
+        }
+
+        let hasError = false;
+        let nameHasNumber = false;
+        let phoneHasNonDigit = false;
+
+        for (let character of name) {
+            if (character >= "0" && character <= "9") {
+                nameHasNumber = true;
+            }
+        }
+
+        if (name === "" || nameHasNumber) {
+            document.getElementById("nameError").textContent =
+                "Enter your name without numbers.";
+            hasError = true;
+        }
+
+        for (let character of phone) {
+            if (character < "0" || character > "9") {
+                phoneHasNonDigit = true;
+            }
+        }
+
+        if (
+            phone.length !== 11 ||
+            !phone.startsWith("09") ||
+            phoneHasNonDigit
+        ) {
+            document.getElementById("phoneError").textContent =
+                "Enter 11 digits starting with 09.";
+            hasError = true;
+        }
+
+        if (address.length < 5) {
+            document.getElementById("addressError").textContent =
+                "Enter a complete delivery address.";
+            hasError = true;
+        }
+
+        if (!paymentMethod) {
+            document.getElementById("paymentError").textContent =
+                "Please choose a payment method.";
+            hasError = true;
+        }
+
+        if (hasError === false) {
+            document.getElementById("successMessage").textContent =
+                "Order placed! Payment method: " + paymentMethod.value + ".";
+
+            localStorage.removeItem(cartKey);
+            updateCartCount(0);
+        }
+    });
+</script>
+</body>
+</html>

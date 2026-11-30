@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue-Checkered Long Sleeve - THRIFT LANG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>THRIFT LANG</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact Us!</a>
+            <a href="faq.html">FAQ</a>
+            <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+        </nav>
+    </header>
+
+    <main class="section">
+        <div class="product-detail">
+            <img src="shirt-3.png" alt="white graphic tee">
+            <div>
+                <h2>I'm working late, 'cause I'm a singer</h2>
+                <p>Now he's thinkin' 'bout me every night, oh
+                    Is it that sweet? I guess so
+                    Say you can't sleep, baby, I know
+                    That's that me espresso
+                    Move it up, down, left, right, oh
+                    Switch it up like Nintendo
+                    Say you can't sleep, baby, I know
+                    That's that me espresso</p>
+                <p class="price">₱399.00</p>
+                <button type="button" class="button" id="orderNow">Order Now</button>
+                <button type="button" class="button" id="addToCart">Add to Cart</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    const cartKey = "thriftCart";
+
+    function addShirtToCart() {
+        const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+        const existingItem = cart.find(item => item.id === "shirt-3");
+
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({
+                id: "shirt-3",
+                name: "I'm working late, 'cause I'm a singer",
+                price: 399,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem(cartKey, JSON.stringify(cart));
+    }
+
+    document.getElementById("addToCart").addEventListener("click", function () {
+        addShirtToCart();
+        alert("I'm working late, 'cause I'm a singer added to your cart!");
+    });
+
+    document.getElementById("orderNow").addEventListener("click", function () {
+        addShirtToCart();
+        window.location.href = "checkout.html";
+    });
+</script>
+
+</body>
+</html>
