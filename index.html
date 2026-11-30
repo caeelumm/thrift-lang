@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THRIFT LANG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- HEADING -->
+
+<body>
+
+    <header>
+        <h1>THRIFT LANG</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact Us!</a>
+            <a href="faq.html">FAQ</a>
+            <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div>
+            <h2>Wala lang, Thrift lang!</h2>
+            <a href="products.html" class="button">Shop Now</a>
+        </div>
+    </section>
+
+<!-- NEW ARRIVALS -->
+
+<section class="section thrift-finds" id="thrift-finds">
+    <h2 class="section-title">New Arrivals ------------˚｡⋆</h2>
+
+
+
+    <div class="new-arrival-grid">
+        <div class="new-arrival-card" data-category="shirts">
+
+            <img src="shirt-1.png" alt="Blue-checkered long sleeve shirt">
+
+            <h3>Blue-Checkered Long Sleeve</h3>
+            <p>A comfortable, stylish long sleeve that’s easy to pair with everyday outfits.</p>
+            <p class="price">₱499.00</p>
+            
+            <div class="product-actions">
+            <button type="button" class="button add-to-cart">MINE!</button>
+            <a href="shirt-1.html" class="button">Details</a>
+            </div>
+            </article>
+            
+        </div>
+
+        <div class="new-arrival-card" data-category="jackets">
+            
+            <img src="jacket-3.png" alt="Category is AMAG">
+
+            <h3>Category is AMAG</h3>
+            <p>This jacket is serving AMAG to the house down boot realness. and u love this for u cause i love it for me!</p>
+            <p class="price">₱450.00</p>
+
+                <button type="button" class="button add-to-cart">MINE!</button>
+                <a href="jacket-1.html" class="button">Details</a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+        <h2 class="section-titleg">ANO? G KA BA?</h2>
+
+        <p>
+            THRIFT LANG is a Ukay-Ukay platform designed to make buying clothes easier, faster, and more convenient for everyone.
+
+            It brings different Ukay-Ukay items into one accessible platform, allowing customers to browse, find, and purchase affordable and unique clothing without the hassle of visiting multiple Ukay-Ukay stores.
+
+            The purpose of THRIFT LANG is to make Ukay-Ukay shopping more accessible and convenient by connecting buyers with affordable secondhand clothing. It aims to save customers time and effort, promote sustainable fashion, and give pre-loved clothes a second chance.
+        </p>
+
+        <p>
+            Every bouquet is carefully designed to make
+            your special moments memorable.
+        </p>
+</section>
+
+<script>
+    const cartKey = "thriftCart";
+
+    function getCart() {
+        return JSON.parse(localStorage.getItem(cartKey)) || [];
+    }
+
+    function updateCartCount() {
+        const cart = getCart();
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+
+        document.querySelectorAll("[data-cart-count]").forEach(function (element) {
+            element.textContent = count;
+        });
+    }
+
+    document.querySelectorAll(".new-arrival-card .add-to-cart").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const card = button.closest(".new-arrival-card");
+            const name = card.querySelector("h3").textContent.trim();
+            const priceText = card.querySelector(".price").textContent;
+            const price = parseFloat(priceText.replace(/[^\d.]/g, ""));
+            const category = card.dataset.category;
+            const id = category + "-" + name;
+
+            if (isNaN(price)) {
+                alert("Add a valid price for this product first.");
+                return;
+            }
+
+            const cart = getCart();
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem(cartKey, JSON.stringify(cart));
+            updateCartCount();
+            alert(name + " added to cart!");
+        });
+    });
+
+    updateCartCount();
+</script>
+
+</body>
+</html>
+    
